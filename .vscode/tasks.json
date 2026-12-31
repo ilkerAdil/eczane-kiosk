@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "1 Derle ve baslat", "type": "shell",
+      "command": "docker build -t eczane-kiosk . && (docker rm -f eczane || true) && docker run -d --name eczane eczane-kiosk",
+      "windows": { "command": "docker build -t eczane-kiosk .; if ($?) { docker rm -f eczane; docker run -d --name eczane eczane-kiosk }" },
+      "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] },
+    { "label": "2 Kiosk ekrani", "type": "shell",
+      "command": "docker exec -it -u kiosk_ui eczane /opt/eczane/bin/kiosk_ui", "problemMatcher": [] },
+    { "label": "3 Testler", "type": "shell", "command": "bash testler.sh", "problemMatcher": [] },
+    { "label": "4 Durdur", "type": "shell", "command": "docker rm -f eczane", "problemMatcher": [] }
+  ]
+}

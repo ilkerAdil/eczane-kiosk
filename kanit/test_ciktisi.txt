@@ -1,0 +1,113 @@
+
+=== T01 surecler ===
+USER         PID    PPID NLWP COMMAND
+misafir        1       0    1 sleep
+yazici_+       9       1    1 watchdog
+eczane_+      10       1    1 watchdog
+eczane_+      11      10    8 eczane_srv
+yazici_+      12       9    1 yazici_srv
+root          20       0    1 sh
+root          26      20    1 ps
+
+=== T02-T03 bosta ===
+USER         PID     TID NLWP %CPU   RSS COMMAND
+yazici_+       9       9    1  0.0  1708 watchdog
+eczane_+      10      10    1  0.0  1644 watchdog
+eczane_+      11      11    8  0.0  1684 eczane_srv
+eczane_+      11      13    8  0.0  1684 eczane_srv
+eczane_+      11      14    8  0.0  1684 eczane_srv
+eczane_+      11      15    8  0.0  1684 eczane_srv
+eczane_+      11      16    8  0.0  1684 eczane_srv
+eczane_+      11      17    8  0.0  1684 eczane_srv
+eczane_+      11      18    8  0.0  1684 eczane_srv
+eczane_+      11      19    8  0.0  1684 eczane_srv
+yazici_+      12      12    1  0.0  1272 yazici_srv
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O      BLOCK I/O   PIDS
+2f85ef0ea910   eczane    0.00%     1.594MiB / 7.755GiB   0.02%     486B / 84B   0B / 0B     12
+
+=== T02-T03 orta yuk ===
+USER         PID     TID NLWP %CPU   RSS COMMAND
+yazici_+       9       9    1  0.0  1708 watchdog
+eczane_+      10      10    1  0.0  1644 watchdog
+eczane_+      11      11    8  6.1  2220 eczane_srv
+eczane_+      11      13    8  6.5  2220 eczane_srv
+eczane_+      11      14    8  6.1  2220 eczane_srv
+eczane_+      11      15    8  6.5  2220 eczane_srv
+eczane_+      11      16    8  6.1  2220 eczane_srv
+eczane_+      11      17    8  6.1  2220 eczane_srv
+eczane_+      11      18    8  6.5  2220 eczane_srv
+eczane_+      11      19    8  6.5  2220 eczane_srv
+yazici_+      12      12    1  0.0  1272 yazici_srv
+kiosk_ui      35      35    1  1.9  1908 sh
+kiosk_ui      41      41    5  0.0  1708 kiosk_ui
+kiosk_ui      41      42    5 10.0  1708 kiosk_ui
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O       BLOCK I/O   PIDS
+2f85ef0ea910   eczane    180.08%   2.898MiB / 7.755GiB   0.04%     736B / 126B   0B / 0B     18
+thread=4 istek=80000 hata=0
+
+=== T02-T03 agir yuk (T07) ===
+USER         PID     TID NLWP %CPU   RSS COMMAND
+yazici_+       9       9    1  0.0  1708 watchdog
+eczane_+      10      10    1  0.0  1644 watchdog
+eczane_+      11      11    8 11.2  2220 eczane_srv
+eczane_+      11      13    8 11.0  2220 eczane_srv
+eczane_+      11      14    8 11.4  2220 eczane_srv
+eczane_+      11      15    8 11.6  2220 eczane_srv
+eczane_+      11      16    8 11.0  2220 eczane_srv
+eczane_+      11      17    8 11.6  2220 eczane_srv
+eczane_+      11      18    8 11.4  2220 eczane_srv
+eczane_+      11      19    8 11.0  2220 eczane_srv
+yazici_+      12      12    1  0.0  1272 yazici_srv
+kiosk_ui      54      54    1  0.8  1876 sh
+kiosk_ui      60      60   33  0.0  1912 kiosk_ui
+kiosk_ui      60      61   33  0.9  1912 kiosk_ui
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O       BLOCK I/O     PIDS
+2f85ef0ea910   eczane    150.51%   4.574MiB / 7.755GiB   0.06%     806B / 126B   0B / 10.8MB   46
+thread=32 istek=640000 hata=0
+
+=== T04 servis okur/yazar/siler ===
+x
+TAMAM
+
+=== T05 yetkisiz ===
+cat: /var/lib/eczane/stok.csv: Permission denied
+HATA servise ulasilamadi: Permission denied
+HATA yetkisiz
+
+=== T06 kaynak izni kaldirildi ===
+HATA fis basilamadi
+
+=== T06 kaynak izni verildi ===
+OK sira=1 ilac=TestIlacA
+
+=== T08 servis durduruldu ===
+HATA servise ulasilamadi: Connection refused
+OK Test Eczanesi - Ornek Mah. No:1
+watchdog: /opt/eczane/bin/eczane_srv basladi pid=11
+watchdog: /opt/eczane/bin/yazici_srv basladi pid=12
+/var/spool/eczane/fis_1.txt: Permission denied
+sinyal=15 kod=0
+watchdog: pid=11 durdu, 3 sn sonra yeniden
+watchdog: /opt/eczane/bin/eczane_srv basladi pid=173
+
+=== T10 iletisim ===
+OK Test Eczanesi - Ornek Mah. No:1
+OK sira=2 ilac=TestIlacA
+==> /var/spool/eczane/fis_1.txt <==
+SIRA NO: 1
+ILAC: TestIlacA
+
+==> /var/spool/eczane/fis_2.txt <==
+SIRA NO: 2
+ILAC: TestIlacA
+
+=== T09 loglar ===
+HATA stok tukendi
+HATA recete bulunamadi
+2026-12-28 20:24:03 RED uid=995 pid=129 yetkisiz istemci
+2026-12-28 20:24:03 HATALI uid=997 pid=143 istek="SIRA RX1001" cevap="HATA fis basilamadi"
+2026-12-28 20:24:08 HATALI uid=997 pid=215 istek="SIRA RX1002" cevap="HATA stok tukendi"
+2026-12-28 20:24:08 HATALI uid=997 pid=221 istek="SIRA YOK" cevap="HATA recete bulunamadi"
+2026-12-28 20:24:08 BASARILI uid=997 pid=201 istek="SIRA RX1001" cevap="OK sira=2 ilac=TestIlacA"
+2026-12-28 20:24:08 HATALI uid=997 pid=215 istek="SIRA RX1002" cevap="HATA stok tukendi"
+2026-12-28 20:24:08 HATALI uid=997 pid=221 istek="SIRA YOK" cevap="HATA recete bulunamadi"
